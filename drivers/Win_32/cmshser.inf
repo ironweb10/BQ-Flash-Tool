@@ -1,0 +1,146 @@
+; Windows 32 Virtual Serial Port Setup File
+; Copyright (c) 2010-2012
+; Manufacturer: 4C6F6E676368656572
+;
+
+[Version]
+signature  = "$WINDOWS NT$"
+Class      = Ports
+Provider   = %CMSHLONG%
+ClassGuid  = {4D36E978-E325-11CE-BFC1-08002BE10318}
+DriverVer  = 12/22/2011,2.0.8.6
+Catalogfile = cmshusbser.cat
+
+[ControlFlags]
+ExcludeFromSelect = *
+
+[Manufacturer]
+%CMSHLONG% = CMSHcomSerialPort, NTia64, NTamd64
+
+[SourceDisksNames]
+1000 = %CMSHcomSrcDisk%,"",,
+
+[SourceDisksFiles]
+cmshusbser.sys = 1000
+
+[CMSHcomSerialPort]
+%CMSHcomDeviceComposite% = CMSHportInstall00, USB\VID_2A47&PID_9E08
+%CMSHcomDeviceComposite% = CMSHportInstall00, USB\VID_2A47&PID_9D08
+%CMSHcomDeviceComposite% = CMSHportInstall00, USB\VID_2A47&PID_9F14
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_2A47&PID_9E18&MI_00
+%CMSHcomDeviceAT%       = CMSHportInstall00, USB\VID_2A47&PID_9E18&MI_03
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_2A47&PID_9E17&MI_00
+%CMSHcomDeviceAT2%       = CMSHportInstall00, USB\VID_2A47&PID_9E17&MI_02
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_2A47&PID_9D16&MI_00
+%CMSHcomDeviceAT%       = CMSHportInstall00, USB\VID_2A47&PID_9D16&MI_03
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_2A47&PID_9D15&MI_00
+%CMSHcomDeviceAT2%       = CMSHportInstall00, USB\VID_2A47&PID_9D15&MI_02
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_2A47&PID_9F10&MI_00
+%CMSHcomDeviceAT%       = CMSHportInstall00, USB\VID_2A47&PID_9F10&MI_03
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_2A47&PID_9F11&MI_00
+%CMSHcomDeviceAT2%       = CMSHportInstall00, USB\VID_2A47&PID_9F11&MI_02
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_05C6&PID_9025&MI_00
+%CMSHcomDeviceAT%       = CMSHportInstall00, USB\VID_05C6&PID_9025&MI_03
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_05C6&PID_9026&MI_00
+%CMSHcomDeviceAT2%       = CMSHportInstall00, USB\VID_05C6&PID_9026&MI_02
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_05C6&PID_9018&MI_00
+%CMSHcomDeviceNMEA%       = CMSHportInstall00, USB\VID_05C6&PID_9018&MI_03
+%CMSHcomDeviceWT%       = CMSHportInstall00, USB\VID_05C6&PID_9018&MI_05
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_05C6&PID_9017&MI_00
+%CMSHcomDeviceNMEA2%       = CMSHportInstall00, USB\VID_05C6&PID_9017&MI_02
+%CMSHcomDeviceWT2%       = CMSHportInstall00, USB\VID_05C6&PID_9017&MI_04
+
+[CMSHcomSerialPort.NTia64]
+%CMSHcomDeviceComposite% = CMSHportInstall00, USB\VID_2A47&PID_9E08
+%CMSHcomDeviceComposite% = CMSHportInstall00, USB\VID_2A47&PID_9D08
+%CMSHcomDeviceComposite% = CMSHportInstall00, USB\VID_2A47&PID_9F14
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_2A47&PID_9E18&MI_00
+%CMSHcomDeviceAT%       = CMSHportInstall00, USB\VID_2A47&PID_9E18&MI_03
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_2A47&PID_9E17&MI_00
+%CMSHcomDeviceAT2%       = CMSHportInstall00, USB\VID_2A47&PID_9E17&MI_02
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_2A47&PID_9D16&MI_00
+%CMSHcomDeviceAT%       = CMSHportInstall00, USB\VID_2A47&PID_9D16&MI_03
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_2A47&PID_9D15&MI_00
+%CMSHcomDeviceAT2%       = CMSHportInstall00, USB\VID_2A47&PID_9D15&MI_02
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_2A47&PID_9F10&MI_00
+%CMSHcomDeviceAT%       = CMSHportInstall00, USB\VID_2A47&PID_9F10&MI_03
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_2A47&PID_9F11&MI_00
+%CMSHcomDeviceAT2%       = CMSHportInstall00, USB\VID_2A47&PID_9F11&MI_02
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_05C6&PID_9025&MI_00
+%CMSHcomDeviceAT%       = CMSHportInstall00, USB\VID_05C6&PID_9025&MI_03
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_05C6&PID_9026&MI_00
+%CMSHcomDeviceAT2%       = CMSHportInstall00, USB\VID_05C6&PID_9026&MI_02
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_05C6&PID_9018&MI_00
+%CMSHcomDeviceNMEA%       = CMSHportInstall00, USB\VID_05C6&PID_9018&MI_03
+%CMSHcomDeviceWT%       = CMSHportInstall00, USB\VID_05C6&PID_9018&MI_05
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_05C6&PID_9017&MI_00
+%CMSHcomDeviceNMEA2%       = CMSHportInstall00, USB\VID_05C6&PID_9017&MI_02
+%CMSHcomDeviceWT2%       = CMSHportInstall00, USB\VID_05C6&PID_9017&MI_04
+
+[CMSHcomSerialPort.NTamd64]
+%CMSHcomDeviceComposite% = CMSHportInstall00, USB\VID_2A47&PID_9E08
+%CMSHcomDeviceComposite% = CMSHportInstall00, USB\VID_2A47&PID_9D08
+%CMSHcomDeviceComposite% = CMSHportInstall00, USB\VID_2A47&PID_9F14
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_2A47&PID_9E18&MI_00
+%CMSHcomDeviceAT%       = CMSHportInstall00, USB\VID_2A47&PID_9E18&MI_03
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_2A47&PID_9E17&MI_00
+%CMSHcomDeviceAT2%       = CMSHportInstall00, USB\VID_2A47&PID_9E17&MI_02
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_2A47&PID_9D16&MI_00
+%CMSHcomDeviceAT%       = CMSHportInstall00, USB\VID_2A47&PID_9D16&MI_03
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_2A47&PID_9D15&MI_00
+%CMSHcomDeviceAT2%       = CMSHportInstall00, USB\VID_2A47&PID_9D15&MI_02
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_2A47&PID_9F10&MI_00
+%CMSHcomDeviceAT%       = CMSHportInstall00, USB\VID_2A47&PID_9F10&MI_03
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_2A47&PID_9F11&MI_00
+%CMSHcomDeviceAT2%       = CMSHportInstall00, USB\VID_2A47&PID_9F11&MI_02
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_05C6&PID_9025&MI_00
+%CMSHcomDeviceAT%       = CMSHportInstall00, USB\VID_05C6&PID_9025&MI_03
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_05C6&PID_9026&MI_00
+%CMSHcomDeviceAT2%       = CMSHportInstall00, USB\VID_05C6&PID_9026&MI_02
+%CMSHcomDeviceDiag%     = CMSHportInstall00, USB\VID_05C6&PID_9018&MI_00
+%CMSHcomDeviceNMEA%       = CMSHportInstall00, USB\VID_05C6&PID_9018&MI_03
+%CMSHcomDeviceWT%       = CMSHportInstall00, USB\VID_05C6&PID_9018&MI_05
+%CMSHcomDeviceDiag2%     = CMSHportInstall00, USB\VID_05C6&PID_9017&MI_00
+%CMSHcomDeviceNMEA2%       = CMSHportInstall00, USB\VID_05C6&PID_9017&MI_02
+%CMSHcomDeviceWT2%       = CMSHportInstall00, USB\VID_05C6&PID_9017&MI_04
+
+[CMSHportInstall00.NT]
+CopyFiles=CMSHUsbDriverFiles
+AddReg = All00, AddReg
+
+[CMSHUsbDriverFiles]
+cmshusbser.sys
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[CMSHportInstall00.NT.Services]
+AddService=cmshusbser,  0x00000002, CMSH_USBSerialService
+
+[CMSH_USBSerialService]
+DisplayName   = %CMSHUSBSER%
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %12%\cmshusbser.sys
+
+[All00]
+HKR,,NTMPDriver,,cmshusbser.sys
+
+[AddReg]
+HKR,,PortSubClass,1,01
+HKR,,EnumPropPages32,,"MsPorts.dll,SerialPortPropPageProvider"
+
+[Strings]
+CMSHUSBSER = "Mobile Connector USB Device for Legacy Serial Communication IN ANDROID DEVICE"
+CMSHcomSrcDisk = "Mobile Connector USB Driver Disk"
+CMSHLONG   = "Mobile Connector"
+CMSHcomDeviceDiag = "Android Diagnostics Interface"
+CMSHcomDeviceAT = "Android Application Interface"
+CMSHcomDeviceNMEA = "Android NMEA Interface"
+CMSHcomDeviceWT = "Android Wireless Interface"
+CMSHcomDeviceDiag2 = "Android Diagnostics Interface"
+CMSHcomDeviceAT2 = "Android Application Interface"
+CMSHcomDeviceNMEA2 = "Android NMEA Interface"
+CMSHcomDeviceWT2 = "Android Wireless Interface"
+CMSHcomDeviceComposite = "USB Composite Device"

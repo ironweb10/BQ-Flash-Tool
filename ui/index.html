@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; connect-src https://es.wikipedia.org https://en.wikipedia.org; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+<title>BQ Flash Tool</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-dump" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M16 7l3 3"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2 21h20z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-xcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></symbol>
+<symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/></symbol>
+<symbol id="i-chevd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-chevr" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-4-4 8-8z" transform="translate(-1 -1)"/><path d="M3 21l5-5"/></symbol>
+<symbol id="i-usb" viewBox="0 0 24 24"><circle cx="12" cy="19" r="2"/><path d="M12 17V4M12 4l-2.5 3h5z"/><path d="M12 12l-4-2v-2M12 14l4-2v-2"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+</defs></svg>
+
+<header class="topbar">
+  <div class="brand"><span class="logo">bq</span> BQ Flash Tool</div>
+  <div class="devchip" id="devChip" data-mode="none">
+    <span class="dot"></span>
+    <div class="chiptext"><b id="chipMode"></b><small id="chipSub"></small></div>
+  </div>
+  <div class="spacer"></div>
+  <span class="mockbadge" id="mockBadge" hidden data-i18n="mock">SIMULATED</span>
+  <div class="seg" id="themeSeg" role="group">
+    <button data-theme-set="system" data-i18n-title="themeSystem"><svg class="i"><use href="#i-auto"/></svg></button>
+    <button data-theme-set="light" data-i18n-title="themeLight"><svg class="i"><use href="#i-sun"/></svg></button>
+    <button data-theme-set="dark" data-i18n-title="themeDark"><svg class="i"><use href="#i-moon"/></svg></button>
+  </div>
+  <button class="btn ghost" id="btnRescan" data-i18n-title="rescanTip"><svg class="i"><use href="#i-refresh"/></svg><span data-i18n="rescan">Scan</span></button>
+</header>
+
+<div class="waitstrip" id="waitStrip" hidden><span class="spinner"></span><span id="waitText"></span></div>
+
+<div class="shell">
+  <nav class="sidebar">
+    <div class="grp" data-i18n="grpDevice">Device</div>
+    <button class="nav active" data-tab="home"><svg class="i"><use href="#i-home"/></svg><span class="lb" data-i18n="navHome">Home</span></button>
+
+    <div class="grp" data-i18n="grpBootloader">Bootloader</div>
+    <button class="nav" data-tab="unlock" data-needs="fastboot"><svg class="i"><use href="#i-unlock"/></svg><span class="lb" data-i18n="navUnlock">Unlock</span><span class="tag">FASTBOOT</span></button>
+    <button class="nav" data-tab="flash" data-needs="fastboot"><svg class="i"><use href="#i-zap"/></svg><span class="lb" data-i18n="navFlash">Flash</span><span class="tag">FASTBOOT</span></button>
+    <button class="nav" data-tab="dump" data-needs="fastboot"><svg class="i"><use href="#i-dump"/></svg><span class="lb" data-i18n="navDump">Extract</span><span class="tag">FASTBOOT</span></button>
+
+    <div class="grp">Android</div>
+    <button class="nav" data-tab="remote" data-needs="adb"><svg class="i"><use href="#i-monitor"/></svg><span class="lb" data-i18n="navRemote">Remote control</span><span class="tag">ADB</span></button>
+
+    <div class="grp" data-i18n="grpTools">Tools</div>
+    <button class="nav" data-tab="drivers"><svg class="i"><use href="#i-usb"/></svg><span class="lb" data-i18n="navDrivers">USB drivers</span></button>
+    <button class="nav" data-tab="ref"><svg class="i"><use href="#i-server"/></svg><span class="lb" data-i18n="navRef">BQ servers</span></button>
+  </nav>
+
+  <main class="content" id="content">
+
+    <section class="page active" id="page-home">
+      <div class="pagehead"><h1 data-i18n="homeTitle">Home</h1><p data-i18n="homeSub">The app detects the phone’s mode by itself and only enables what that mode allows.</p></div>
+      <div class="card" id="homeStatus"></div>
+
+      <div class="card">
+        <h2 data-i18n="quickTitle">Quick actions</h2>
+        <p class="desc" data-i18n="quickDesc">Buttons are enabled according to the detected mode.</p>
+        <div class="grid2">
+          <div>
+            <div class="sublabel"><span class="tag adb">ADB</span> <span data-i18n="quickAdb">Phone in Android</span></div>
+            <div class="stack">
+              <button class="btn" data-cap="adbToBootloader" data-act="adb-to-bootloader"><svg class="i"><use href="#i-zap"/></svg><span data-i18n="actToBootloader">Reboot to bootloader (fastboot)</span></button>
+              <button class="btn" data-cap="adbToRecovery" data-act="adb-to-recovery"><svg class="i"><use href="#i-wrench"/></svg><span data-i18n="actToRecovery">Reboot to recovery</span></button>
+              <button class="btn" data-cap="adbReboot" data-act="adb-reboot"><svg class="i"><use href="#i-restart"/></svg><span data-i18n="actReboot">Reboot Android</span></button>
+              <button class="btn" data-cap="scrcpy" data-act="scrcpy"><svg class="i"><use href="#i-monitor"/></svg><span data-i18n="actScreen">View and control the screen</span></button>
+            </div>
+          </div>
+          <div>
+            <div class="sublabel"><span class="tag fb">FASTBOOT</span> <span data-i18n="quickFb">Phone in bootloader</span></div>
+            <div class="stack">
+              <button class="btn" data-cap="fbReboot" data-act="fb-reboot"><svg class="i"><use href="#i-restart"/></svg><span data-i18n="actFbReboot">Leave fastboot (boot Android)</span></button>
+              <button class="btn" data-cap="fbPoweroff" data-act="fb-poweroff"><svg class="i"><use href="#i-power"/></svg><span data-i18n="actPoweroff">Power off the phone</span></button>
+              <button class="btn" data-cap="unlock" data-goto="unlock"><svg class="i"><use href="#i-unlock"/></svg><span data-i18n="actGoUnlock">Go to unlock…</span></button>
+              <button class="btn" data-cap="flash" data-goto="flash"><svg class="i"><use href="#i-zap"/></svg><span data-i18n="actGoFlash">Go to flashing…</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="photoTitle">Model photo</h2>
+        <p class="desc" data-i18n="photoDesc">Fastboot does not expose the marketing name. In ADB mode it is filled in automatically; otherwise type it. Visual reference only (Wikipedia).</p>
+        <div class="row">
+          <input type="text" id="modelInput" data-i18n-ph="photoPh" />
+          <button class="btn" id="btnPhoto"><svg class="i"><use href="#i-search"/></svg><span data-i18n="photoBtn">Find photo</span></button>
+        </div>
+        <div id="photoResult"></div>
+      </div>
+
+      <details class="card" id="rawCard" hidden>
+        <summary><span data-i18n="rawTitle">All bootloader data</span> (<code>getvar all</code> + <code>oem device-info</code>)</summary>
+        <pre class="dump" id="rawVars"></pre>
+      </details>
+    </section>
+
+    <section class="page" id="page-unlock" data-needs="fastboot">
+      <div class="pagehead"><h1 data-i18n="unlockTitle">Bootloader unlock</h1><p data-i18n="unlockSub">Local fastboot methods. They do not use any BQ server.</p></div>
+      <div class="banner" hidden></div>
+      <div class="card">
+        <h2 data-i18n="unlockCard1">Unlock / lock</h2>
+        <p class="desc" data-i18n-html="unlockDesc1">Tries <code>flashing unlock</code>, <code>unlock_critical</code> and <code>oem unlock-go</code>. <b>It erases all data on the phone.</b> If your model required the code signed by BQ’s server, it cannot be generated (see “BQ servers”).</p>
+        <div class="row">
+          <span id="lockPill"></span>
+          <div class="spacer"></div>
+          <button class="btn primary" data-cap="unlock" data-act="unlock"><svg class="i"><use href="#i-unlock"/></svg><span data-i18n="btnUnlock">Unlock</span></button>
+          <button class="btn" data-cap="lock" data-act="lock"><svg class="i"><use href="#i-lock"/></svg><span data-i18n="btnLock">Lock again</span></button>
+        </div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="unlockCard2">Unlock with a file</h2>
+        <p class="desc" data-i18n-html="unlockDesc2">If you saved an <code>unlock-code.bin</code> from when BQ’s service worked, it is applied here offline.</p>
+        <div class="row">
+          <input type="text" id="unlockPath" readonly data-i18n-ph="noFile" />
+          <button class="btn" data-cap="unlockFile" data-act="pick-unlock"><svg class="i"><use href="#i-file"/></svg><span data-i18n="choose">Choose…</span></button>
+          <button class="btn primary" data-cap="unlockFile" data-act="unlock-file" data-hold="1" id="btnUnlockFile"><span data-i18n="apply">Apply</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-flash" data-needs="fastboot">
+      <div class="pagehead"><h1 data-i18n="flashTitle">Flash firmware</h1><p data-i18n="flashSub">.zip package or folder with the fastboot .bat (original BQ format).</p></div>
+      <div class="banner" hidden></div>
+      <div class="card">
+        <div class="drop" id="drop">
+          <svg class="i xl muted"><use href="#i-package"/></svg>
+          <div><b data-i18n="dropTitle">Drop the firmware here</b> <span data-i18n="dropKinds">(.zip or folder)</span></div>
+          <div class="row center">
+            <button class="btn" data-act="pick-fw-zip"><svg class="i"><use href="#i-file"/></svg><span data-i18n="pickZip">Choose .zip…</span></button>
+            <button class="btn" data-act="pick-fw-dir"><svg class="i"><use href="#i-folder"/></svg><span data-i18n="pickDir">Choose folder…</span></button>
+          </div>
+          <small class="muted" data-i18n="dropHint">You can load it with the phone in any mode; only flashing requires fastboot.</small>
+        </div>
+      </div>
+      <div class="card" id="fwCard" hidden>
+        <h2 id="fwTitle"></h2>
+        <div class="muted small mono" id="fwPath"></div>
+        <div id="fwSummary"></div>
+        <div class="row" style="margin-top:14px">
+          <div class="spacer"></div>
+          <button class="btn primary" data-cap="flash" data-act="flash" data-hold="1" id="btnFlash"><svg class="i"><use href="#i-zap"/></svg><span data-i18n="btnFlash">Flash</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-dump" data-needs="fastboot">
+      <div class="pagehead"><h1 data-i18n="dumpTitle">Extract firmware</h1><p data-i18n-html="dumpSub">Tries to dump partitions with <code>fastboot fetch</code>.</p></div>
+      <div class="banner" hidden></div>
+      <div class="card">
+        <p class="desc" data-i18n-html="dumpDesc">On bootloaders from this era (Qualcomm MSM89xx, ~2015-2017) it is usually <b>not supported</b>: fastboot is mostly a write protocol. The real route is EDL (9008) with Sahara/Firehose, e.g. <a href="#" data-ext="https://github.com/bkerler/edl">bkerler/edl</a>.</p>
+        <div class="row">
+          <input type="text" id="dumpDir" readonly data-i18n-ph="outFolder" />
+          <button class="btn" data-cap="dump" data-act="pick-dump"><svg class="i"><use href="#i-folder"/></svg><span data-i18n="chooseFolder">Choose folder…</span></button>
+          <button class="btn primary" data-cap="dump" data-act="dump" data-hold="1" id="btnDump"><svg class="i"><use href="#i-dump"/></svg><span data-i18n="btnDump">Try to extract</span></button>
+        </div>
+        <div id="dumpResult"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-remote" data-needs="adb">
+      <div class="pagehead"><h1 data-i18n="remoteTitle">Remote control (ADB)</h1><p data-i18n="remoteSub">Requires Android booted with USB debugging enabled and authorized on this PC.</p></div>
+      <div class="banner" hidden></div>
+      <div class="card">
+        <h2 data-i18n="rebootOther">Reboot into another mode</h2>
+        <div class="row">
+          <button class="btn primary" data-cap="adbToBootloader" data-act="adb-to-bootloader"><svg class="i"><use href="#i-zap"/></svg><span data-i18n="btnBootloader">Bootloader (fastboot)</span></button>
+          <button class="btn" data-cap="adbToRecovery" data-act="adb-to-recovery"><svg class="i"><use href="#i-wrench"/></svg><span>Recovery</span></button>
+          <button class="btn" data-cap="adbReboot" data-act="adb-reboot"><svg class="i"><use href="#i-restart"/></svg><span data-i18n="actReboot">Reboot Android</span></button>
+        </div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="screenTitle">View and control the screen</h2>
+        <p class="desc" data-i18n-html="screenDesc">Opens <a href="#" data-ext="https://github.com/Genymobile/scrcpy">scrcpy</a> (open source, Genymobile, included) in a separate window: the PC mouse and keyboard control the phone.</p>
+        <button class="btn primary" data-cap="scrcpy" data-act="scrcpy"><svg class="i"><use href="#i-monitor"/></svg><span data-i18n="screenBtn">Open phone screen</span></button>
+      </div>
+    </section>
+
+    <section class="page" id="page-drivers">
+      <div class="pagehead"><h1 data-i18n="driversTitle">USB drivers</h1><p data-i18n="driversSub">Original BQ drivers (ADB / fastboot), bundled with the app.</p></div>
+      <div class="card">
+        <div class="row">
+          <div id="driversPill"></div>
+          <div class="spacer"></div>
+          <button class="btn" data-act="drivers-status"><svg class="i"><use href="#i-refresh"/></svg><span data-i18n="recheck">Check again</span></button>
+          <button class="btn primary" data-act="drivers-install"><svg class="i"><use href="#i-usb"/></svg><span data-i18n="installDrivers">Install BQ drivers</span></button>
+        </div>
+        <p class="desc" style="margin-top:12px" data-i18n="driversNote">Installation asks for administrator rights (UAC). With no phone connected there is no way to tell whether they are already installed.</p>
+        <pre class="dump" id="driversDump" hidden></pre>
+      </div>
+    </section>
+
+    <section class="page" id="page-ref">
+      <div class="pagehead"><h1 data-i18n="refTitle">BQ servers</h1><p data-i18n="refSub">What the original tools requested, whether they are still alive and where a useful copy remains.</p></div>
+      <div id="refList"></div>
+    </section>
+
+  </main>
+</div>
+
+<div class="opbar" id="opbar" hidden>
+  <b id="opName"></b>
+  <progress id="opProg" max="100"></progress>
+  <span class="small mono" id="opStep"></span>
+</div>
+
+<footer class="logdock" id="logdock">
+  <div class="loghead">
+    <button class="btn ghost" id="btnLogToggle"><svg class="i" id="logChev"><use href="#i-chevd"/></svg><svg class="i"><use href="#i-terminal"/></svg><span data-i18n="log">Log</span></button>
+    <span class="small muted" id="logCount"></span>
+    <div class="spacer"></div>
+    <button class="btn ghost" id="btnLogCopy"><svg class="i"><use href="#i-copy"/></svg><span data-i18n="copy">Copy</span></button>
+    <button class="btn ghost" id="btnLogSave"><svg class="i"><use href="#i-save"/></svg><span data-i18n="saveEllipsis">Save…</span></button>
+    <button class="btn ghost" id="btnLogClear"><svg class="i"><use href="#i-trash"/></svg><span data-i18n="clear">Clear</span></button>
+  </div>
+  <div class="logbody" id="logbody"></div>
+</footer>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

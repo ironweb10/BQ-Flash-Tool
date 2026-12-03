@@ -1,0 +1,123 @@
+;
+; Android WinUsb driver installation.
+;
+[Version]
+Signature           = "$Windows NT$"
+Class               = AndroidUsbDeviceClass
+ClassGuid           = {3F966BD9-FA04-4ec5-991C-D326973B5128}
+Provider            = %ProviderName%
+DriverVer           = 12/22/2011,2.0.0010.00004
+CatalogFile.NTx86   = androidwinusb86.cat
+CatalogFile.NTamd64 = androidwinusba64.cat
+
+;
+; This section seems to be required for WinUsb driver installation.
+; If this section is removed the installer will report an error
+; "Required section not found in INF file".
+;
+[ClassInstall32]
+Addreg = AndroidWinUsbClassReg
+
+[AndroidWinUsbClassReg]
+HKR,,,0,%ClassName%
+HKR,,Icon,,-1
+
+[Manufacturer]
+%ProviderName% = ANDROID, NTx86, NTamd64
+
+[ANDROID.NTx86]
+%SingleAdbInterface% = USB_Install, USB\VID_2A47&PID_9E30
+%SingleAdbInterface% = USB_Install, USB\VID_18D1&PID_D00D
+%SingleAdbInterface% = USB_Install, USB\VID_2A47&PID_9D3E
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9E07&MI_00
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9E18&MI_01
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9E11&MI_02
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9F15&MI_00
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9F10&MI_01
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9F13&MI_02
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9D07&MI_00
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9D17&MI_01
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9D11&MI_02
+%CompositeAdbInterface% = USB_Install, USB\VID_05c6&PID_9018&MI_01
+%CompositeAdbInterface% = USB_Install, USB\VID_05c6&PID_9025&MI_01
+%CompositeAdbInterface% = USB_Install, USB\VID_05c6&PID_9024&MI_02
+
+
+[ANDROID.NTamd64]
+%SingleAdbInterface% = USB_Install, USB\VID_2A47&PID_9E30
+%SingleAdbInterface% = USB_Install, USB\VID_18D1&PID_D00D
+%SingleAdbInterface% = USB_Install, USB\VID_2A47&PID_9D3E
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9E07&MI_00
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9E18&MI_01
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9E11&MI_02
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9F15&MI_00
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9F10&MI_01
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9F13&MI_02
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9D07&MI_00
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9D17&MI_01
+%CompositeAdbInterface% = USB_Install, USB\VID_2A47&PID_9D11&MI_02
+%CompositeAdbInterface% = USB_Install, USB\VID_05c6&PID_9018&MI_01
+%CompositeAdbInterface% = USB_Install, USB\VID_05c6&PID_9025&MI_01
+%CompositeAdbInterface% = USB_Install, USB\VID_05c6&PID_9024&MI_02
+
+
+[USB_Install]
+Include = winusb.inf
+Needs   = WINUSB.NT
+
+[USB_Install.Services]
+Include     = winusb.inf
+AddService  = WinUSB,0x00000002,WinUSB_ServiceInstall
+
+[WinUSB_ServiceInstall]
+DisplayName     = %WinUSB_SvcDesc%
+ServiceType     = 1
+StartType       = 3
+ErrorControl    = 1
+ServiceBinary   = %12%\WinUSB.sys
+
+[USB_Install.Wdf]
+KmdfService = WINUSB, WinUSB_Install
+
+[WinUSB_Install]
+KmdfLibraryVersion  = 1.7
+
+[USB_Install.HW]
+AddReg  = Dev_AddReg
+
+[Dev_AddReg]
+HKR,,DeviceInterfaceGUIDs,0x10000,"{F72FE0D4-CBCB-407d-8814-9ED673D0DD6B}"
+
+[USB_Install.CoInstallers]
+AddReg    = CoInstallers_AddReg
+CopyFiles = CoInstallers_CopyFiles
+
+[CoInstallers_AddReg]
+HKR,,CoInstallers32,0x00010000,"WdfCoInstaller01007.dll,WdfCoInstaller","WinUSBCoInstaller.dll"
+
+[CoInstallers_CopyFiles]
+WinUSBCoInstaller.dll
+WdfCoInstaller01007.dll
+
+[DestinationDirs]
+CoInstallers_CopyFiles=11
+
+[SourceDisksNames]
+1 = %DISK_NAME%,,,\i386
+2 = %DISK_NAME%,,,\amd64
+
+[SourceDisksFiles.x86]
+WinUSBCoInstaller.dll  = 1
+WdfCoInstaller01007.dll = 1
+
+[SourceDisksFiles.amd64]
+WinUSBCoInstaller.dll  = 2
+WdfCoInstaller01007.dll = 2
+
+[Strings]
+ProviderName                = "Android Device"
+SingleAdbInterface          = "Android ADB Interface"
+CompositeAdbInterface       = "Android Composite ADB Interface"
+WinUSB_SvcDesc              = "Android USB Driver"
+DISK_NAME                   = "Android WinUsb installation disk"
+ClassName                   = "Android Devices"

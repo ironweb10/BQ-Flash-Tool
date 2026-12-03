@@ -1,0 +1,74 @@
+{
+  "name": "bq-flash-tool",
+  "version": "1.0.0",
+  "description": "Desktop tool to flash and unlock BQ Aquaris (Qualcomm) smartphones without BQ servers.",
+  "main": "src/main.js",
+  "bin": {
+    "bq-flash": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "electron .",
+    "cli": "node src/cli.js",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.10",
+    "commander": "^11.1.0"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^26.18.0"
+  },
+  "license": "MIT",
+  "build": {
+    "appId": "local.bqflashtool",
+    "productName": "BQ Flash Tool",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**",
+      "ui/**",
+      "assets/icon.png",
+      "assets/icon.ico",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin"
+      },
+      {
+        "from": "drivers",
+        "to": "drivers"
+      },
+      {
+        "from": "tools",
+        "to": "tools"
+      }
+    ],
+    "electronLanguages": [
+      "es",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false,
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "portable": {
+      "artifactName": "BQFlashTool.exe"
+    }
+  },
+  "author": ""
+}
